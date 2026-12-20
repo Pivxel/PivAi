@@ -32,6 +32,7 @@ async fn generate(
             match model.as_str() {
                 "64" => {}
                 "16" => folder.push("16"),
+                "2" => folder.push("2"),
                 other => return Err(format!("No model called {other}")),
             }
             *slot = None; // free the old one first

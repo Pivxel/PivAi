@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "PivAi",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "identifier": "io.github.pivxel.pivai",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -35,7 +35,9 @@
       "../model/words.json": "model/words.json",
       "../CREDITS.md": "CREDITS.md",
       "../model/16/pivai.onnx": "model/16/pivai.onnx",
-      "../model/16/words.json": "model/16/words.json"
+      "../model/16/words.json": "model/16/words.json",
+      "../model/2/pivai.onnx": "model/2/pivai.onnx",
+      "../model/2/words.json": "model/2/words.json"
     },
     "linux": {
       "deb": {

@@ -21,7 +21,8 @@ const picker = document.querySelector<HTMLSelectElement>("#model")!;
 const info = document.querySelector<HTMLElement>("#info")!;
 
 // remember the model that was picked last
-picker.value = localStorage.getItem("model") === "16" ? "16" : "64";
+picker.value = localStorage.getItem("model") ?? "64";
+if (!picker.value) picker.value = "64"; // a model that no longer exists
 picker.addEventListener("change", () => localStorage.setItem("model", picker.value));
 document.querySelector("#about")!.addEventListener("click", () => (info.hidden = false));
 document.querySelector("#close")!.addEventListener("click", () => (info.hidden = true));

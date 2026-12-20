@@ -2,6 +2,10 @@
 
 PivAi learned to draw from pixel art that other people made and shared. Thank you.
 
+## 2 Turbo (16x16)
+
+Trained on the same two sets as 1.2 Turbo, plus 4,094 of the 1.1 Turbo sprites below that fit in 16x16.
+
 ## 1.2 Turbo (16x16)
 
 Trained on pixel-art-atlas-1.4m by Angais, listed as CC0: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m

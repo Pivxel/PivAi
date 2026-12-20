@@ -59,7 +59,10 @@ impl Words {
     fn understand(&self, prompt: &str) -> (Vec<String>, Vec<String>, Vec<(String, String)>) {
         let lower = prompt.to_lowercase();
         let (mut known, mut unknown, mut fixed) = (Vec::new(), Vec::new(), Vec::new());
-        for w in lower.split(|c: char| !c.is_ascii_lowercase()).filter(|w| !w.is_empty()) {
+        // "draw me a frog" means "frog": the 16x16 models know these words and draw worse with them
+        let asking = ["draw", "make", "me", "a", "an", "please"];
+        let typed = lower.split(|c: char| !c.is_ascii_lowercase()).filter(|w| !w.is_empty());
+        for w in typed.skip_while(|w| asking.contains(w)) {
             let one = w.strip_suffix('s').unwrap_or(w);
             let options = [
                 Some(w.to_string()),
