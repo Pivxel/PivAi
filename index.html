@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PivAi</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header><img src="/src/logo.png" alt="" />PivAi <span>1.1 Turbo</span></header>
+    <div id="body">
+    <aside>
+      <button id="new" type="button">New project</button>
+      <ul id="projects"></ul>
+    </aside>
+    <div id="work">
+    <main id="results"></main>
+    <footer>
+      <div id="status"></div>
+      <form id="form">
+        <input id="prompt" placeholder="What should it draw?" autocomplete="off" autofocus />
+        <button id="go">Draw</button>
+      </form>
+    </footer>
+    </div>
+    </div>
+    <div id="offer" hidden>
+      <div class="box">
+        <h2>Draw faster?</h2>
+        <p>Your PC has an NVIDIA graphics card. We recommend downloading NVIDIA's files so PivAi can
+          draw on it. It is a 1.7 GB download and takes 2.7 GB of space.</p>
+        <p id="progress"></p>
+        <div class="choices">
+          <button id="skip" type="button">No thanks</button>
+          <button id="download" type="button">Download</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

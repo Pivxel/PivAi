@@ -1,0 +1,87 @@
+/* Pivxel's own colors, font and hard bevels, so the two look like family. */
+@font-face { font-family: Pivxel; src: url("./pivxel.ttf"); }
+:root {
+  --workspace: #1c1924;
+  --panel: #383344;
+  --hi: #524b62;
+  --shade: #25212e;
+  --well: #221e2c;
+  --title: #62488a;
+  --text: #ece8f4;
+  --dim: #a09ab0;
+  --dark: #181420;
+  --gold: #f4b41b;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body { height: 100vh; display: flex; flex-direction: column; background: var(--workspace);
+       color: var(--text); font: 18px Pivxel, monospace; }
+
+/* raised: light top-left, dark bottom-right */
+header, footer, aside, button, canvas, h2 {
+  border: 3px solid; border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+}
+
+header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--title);
+         font-size: 27px; text-shadow: 2px 2px 0 var(--dark); }
+header img { width: 32px; height: 32px; image-rendering: pixelated; }
+header span { color: var(--gold); font-size: 18px; margin-top: 4px; }
+
+#body { flex: 1; display: flex; min-height: 0; }
+#work { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+aside { width: 220px; display: flex; flex-direction: column; gap: 10px; padding: 10px; background: var(--panel); }
+#new { padding: 10px; }
+#projects { flex: 1; overflow-y: auto; padding: 0; list-style: none; }
+#projects li { display: flex; margin-bottom: 4px; background: var(--well); }
+#projects li.open { background: var(--title); }
+#projects button { padding: 8px; border: 0; background: none; color: var(--text); text-transform: none; }
+#projects button.name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+                        text-align: left; }
+#projects button.delete { color: var(--dim); }
+#projects button.delete:hover { color: var(--gold); }
+
+main { flex: 1; overflow-y: auto; padding: 18px; }
+.hint { color: var(--dim); text-align: center; margin-top: 28vh; line-height: 1.6; }
+
+h2 { display: inline-block; margin: 6px 0 10px; padding: 3px 10px; background: var(--panel);
+     font-size: 18px; font-weight: 400; }
+
+.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
+       margin-bottom: 18px; }
+
+/* the see-through checkerboard from the editor */
+canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; cursor: pointer;
+         background: repeating-conic-gradient(#2c2838 0% 25%, #35303f 0% 50%) 0 0 / 20px 20px; }
+canvas:hover { border-color: var(--gold); }
+
+footer { padding: 10px 14px 14px; background: var(--panel); }
+#status { min-height: 18px; margin-bottom: 8px; color: var(--dim); font-size: 18px; }
+form { display: flex; gap: 8px; }
+
+/* sunken: the other way around */
+input { flex: 1; padding: 12px; background: var(--well); color: var(--text); font: inherit; outline: none;
+        border: 3px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); }
+input:focus { border-color: var(--gold); }
+
+button { padding: 0 24px; background: var(--gold); color: var(--dark); font: inherit;
+         text-transform: uppercase; cursor: pointer; border-color: #ffd873 #9a6c0a #9a6c0a #ffd873; }
+button:active { border-color: #9a6c0a #ffd873 #ffd873 #9a6c0a; }
+button:disabled { opacity: 0.45; cursor: wait; }
+
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--shade); }
+::-webkit-scrollbar-thumb { background: var(--hi); }
+
+/* the pop-up about the graphics card */
+[hidden] { display: none !important; }
+#offer { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+         background: rgba(24, 20, 32, 0.8); }
+#offer .box { max-width: 440px; padding: 18px; background: var(--panel); line-height: 1.5;
+              border: 3px solid; border-color: var(--hi) var(--shade) var(--shade) var(--hi); }
+#offer p { margin-bottom: 12px; }
+#progress { color: var(--gold); }
+.choices { display: flex; justify-content: flex-end; gap: 10px; }
+.choices button { padding: 10px 18px; }
+#skip { background: var(--hi); color: var(--text); border-color: var(--dim) var(--shade) var(--shade) var(--dim); }
