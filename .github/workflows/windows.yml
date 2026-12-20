@@ -1,0 +1,45 @@
+name: Windows installer
+
+# run by hand: Actions tab > Windows installer > Run workflow
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+
+      # the model is not in the repo, so take it out of the released .deb
+      - name: Get the model
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.1.0 --pattern '*.deb' --output pivai.deb
+          7z x pivai.deb -odeb
+          mkdir -p unpacked model
+          tar -xf deb/data.tar* -C unpacked
+          cp unpacked/usr/lib/PivAi/model/* model/
+
+      - name: Build
+        shell: bash
+        run: |
+          npm ci
+          # makes the .ico Windows needs
+          npx tauri icon src-tauri/icons/icon.png
+          # newer Cargo and ort-sys disagree about these folders (see release.sh)
+          mkdir -p src-tauri/target/release/build/examples src-tauri/target/release/build/deps
+          npx tauri build --bundles nsis --config '{"bundle":{"icon":["icons/icon.png","icons/icon.ico"]}}'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PivAi-windows
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
