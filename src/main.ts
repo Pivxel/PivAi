@@ -7,7 +7,7 @@ type Drawing = {
   unknown: string[];
   fixed: [string, string][];
 };
-type Draw = { prompt: string; size: number; sprites: number[][] };
+type Draw = { model?: string; prompt: string; size: number; sprites: number[][] };
 type Project = { version: number; draws: Draw[] };
 
 const form = document.querySelector<HTMLFormElement>("#form")!;
@@ -17,6 +17,14 @@ const results = document.querySelector<HTMLElement>("#results")!;
 const status = document.querySelector<HTMLElement>("#status")!;
 const fresh = document.querySelector<HTMLButtonElement>("#new")!;
 const list = document.querySelector<HTMLUListElement>("#projects")!;
+const picker = document.querySelector<HTMLSelectElement>("#model")!;
+const info = document.querySelector<HTMLElement>("#info")!;
+
+// remember the model that was picked last
+picker.value = localStorage.getItem("model") === "16" ? "16" : "64";
+picker.addEventListener("change", () => localStorage.setItem("model", picker.value));
+document.querySelector("#about")!.addEventListener("click", () => (info.hidden = false));
+document.querySelector("#close")!.addEventListener("click", () => (info.hidden = true));
 
 // the open project; it has no name until its first drawing is saved
 let name: string | null = null;
@@ -41,7 +49,7 @@ function card(rgba: number[], size: number, prompt: string): HTMLElement {
 
 function show(draw: Draw): HTMLElement {
   const title = document.createElement("h2");
-  title.textContent = draw.prompt;
+  title.textContent = draw.prompt + (draw.size === 16 ? "  (16x16)" : "  (64x64)");
   const row = document.createElement("div");
   row.className = "row";
   row.append(...draw.sprites.map((s) => card(s, draw.size, draw.prompt)));
@@ -54,7 +62,7 @@ function showProject() {
   if (!project.draws.length) {
     const hint = document.createElement("p");
     hint.className = "hint";
-    hint.textContent = 'Type something like "green frog" or "gold sword". It is bad at dragons.';
+    hint.textContent = 'Type something like "green frog" or "gold sword".';
     results.append(hint);
   }
   project.draws.forEach(show);
@@ -135,11 +143,12 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const prompt = input.value.trim();
   if (!prompt || busy) return;
-  busy = button.disabled = fresh.disabled = true;
+  busy = button.disabled = fresh.disabled = picker.disabled = true;
   status.textContent = "Drawing... this can take a while on a processor.";
   try {
-    const drawing = await invoke<Drawing>("generate", { prompt, count: 4 });
-    const draw = { prompt, size: drawing.size, sprites: drawing.sprites };
+    const model = picker.value;
+    const drawing = await invoke<Drawing>("generate", { model, prompt, count: 4 });
+    const draw = { model, prompt, size: drawing.size, sprites: drawing.sprites };
     results.querySelector(".hint")?.remove();
     project.draws.push(draw);
     show(draw).scrollIntoView({ behavior: "smooth" });
@@ -153,7 +162,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     status.textContent = String(error);
   } finally {
-    busy = button.disabled = fresh.disabled = false;
+    busy = button.disabled = fresh.disabled = picker.disabled = false;
   }
 });
 

@@ -22,11 +22,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.1.0 --pattern '*.deb' --output pivai.deb
+          gh release download v1.2.0 --pattern '*.deb' --output pivai.deb
           7z x pivai.deb -odeb
           mkdir -p unpacked model
           tar -xf deb/data.tar* -C unpacked
-          cp unpacked/usr/lib/PivAi/model/* model/
+          cp -r unpacked/usr/lib/PivAi/model/. model/
 
       - name: Build
         shell: bash

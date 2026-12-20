@@ -7,7 +7,14 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <header><img src="/src/logo.png" alt="" />PivAi <span>1.1 Turbo</span></header>
+    <header>
+      <img src="/src/logo.png" alt="" />PivAi
+      <select id="model" aria-label="Model">
+        <option value="64">1.1 Turbo (64x64)</option>
+        <option value="16">1.2 Turbo (16x16)</option>
+      </select>
+      <button id="about" type="button">Info</button>
+    </header>
     <div id="body">
     <aside>
       <button id="new" type="button">New project</button>
@@ -24,7 +31,24 @@
     </footer>
     </div>
     </div>
-    <div id="offer" hidden>
+    <div id="info" class="popup" hidden>
+      <div class="box">
+        <h2>1.1 Turbo</h2>
+        <p>Draws 64x64 sprites. About 57 million parameters, trained from scratch on 18,166 sprites.</p>
+        <p>Good at swords and potions. Bad at dragons. It sometimes copies the art it learned from.</p>
+        <h2>1.2 Turbo</h2>
+        <p>Draws 16x16 sprites. 36 million parameters, trained from scratch for about 20,000 steps on
+          pixel-art-atlas-1.4m, a set of AI-made sprites. It learned to read from short stories.</p>
+        <p>Good at apples, potions, swords, trees and frogs. Name colours the American way, like
+          "gray".</p>
+        <h2>Tips</h2>
+        <p>Keep prompts short, like "gold sword". Draw again if one looks odd. Click a sprite to save it
+          to Pictures/PivAi. Projects are .pvai files in Documents/PivAi.</p>
+        <p>Everything runs on your own PC. Nothing you type is sent anywhere.</p>
+        <div class="choices"><button id="close" type="button">Close</button></div>
+      </div>
+    </div>
+    <div id="offer" class="popup" hidden>
       <div class="box">
         <h2>Draw faster?</h2>
         <p>Your PC has an NVIDIA graphics card. We recommend downloading NVIDIA's files so PivAi can

@@ -7,26 +7,37 @@ mod projects;
 use std::sync::Mutex;
 use tauri::Manager;
 
-/// Loaded on the first drawing, then kept.
-struct Loaded(Mutex<Option<model::Model>>);
+/// The model in use and its name. Only one is kept, so it fits on small cards.
+struct Loaded(Mutex<Option<(String, model::Model)>>);
 
 #[tauri::command]
-async fn generate(app: tauri::AppHandle, prompt: String, count: usize) -> Result<model::Drawing, String> {
+async fn generate(
+    app: tauri::AppHandle,
+    model: String,
+    prompt: String,
+    count: usize,
+) -> Result<model::Drawing, String> {
     // off the main thread, so the window does not freeze
     tauri::async_runtime::spawn_blocking(move || -> Result<model::Drawing, String> {
         let loaded = app.state::<Loaded>();
         let mut slot = loaded.0.lock().map_err(|e| e.to_string())?;
-        if slot.is_none() {
+        if slot.as_ref().map(|(name, _)| name) != Some(&model) {
             gpu::load(&app);
             // the project's own copy while developing, the installed one otherwise
-            let folder = if cfg!(debug_assertions) {
+            let mut folder = if cfg!(debug_assertions) {
                 std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../model")
             } else {
                 app.path().resource_dir().map_err(|e| e.to_string())?.join("model")
             };
-            *slot = Some(model::Model::load(&folder)?);
+            match model.as_str() {
+                "64" => {}
+                "16" => folder.push("16"),
+                other => return Err(format!("No model called {other}")),
+            }
+            *slot = None; // free the old one first
+            *slot = Some((model.clone(), model::Model::load(&folder)?));
         }
-        let drawing = slot.as_mut().unwrap().draw(&prompt, count.clamp(1, 8));
+        let drawing = slot.as_mut().unwrap().1.draw(&prompt, count.clamp(1, 8));
         drawing
     })
     .await

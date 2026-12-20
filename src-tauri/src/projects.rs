@@ -6,6 +6,9 @@ use tauri::Manager;
 
 #[derive(Serialize, Deserialize)]
 pub struct Draw {
+    /// "64" or "16"; projects from before there was a choice have none
+    #[serde(default)]
+    model: String,
     prompt: String,
     size: usize,
     sprites: Vec<Vec<u8>>,

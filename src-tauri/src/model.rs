@@ -6,7 +6,6 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-const STEPS: usize = 20;
 const GUIDANCE: f32 = 3.0;
 const COLORS: usize = 16;
 
@@ -222,6 +221,8 @@ impl Model {
     pub fn draw(&mut self, prompt: &str, count: usize) -> Result<Drawing, String> {
         let size = self.words.size;
         let one = 4 * size * size;
+        // the little model is quick enough to take more steps
+        let steps = if size == 16 { 30 } else { 20 };
         let (known, unknown, fixed) = self.words.understand(prompt);
 
         // first half follows the prompt, second half has no words
@@ -230,9 +231,9 @@ impl Model {
         let width = self.words.max_words + 1;
 
         let mut x = noise(count * one);
-        for step in 0..STEPS {
-            let now = 1.0 - step as f32 / STEPS as f32;
-            let next = 1.0 - (step + 1) as f32 / STEPS as f32;
+        for step in 0..steps {
+            let now = 1.0 - step as f32 / steps as f32;
+            let next = 1.0 - (step + 1) as f32 / steps as f32;
             let err = |e: ort::Error| e.to_string();
             let pixels = Tensor::from_array(([count * 2, 4, size, size], x.repeat(2))).map_err(err)?;
             let time = Tensor::from_array(([count * 2], vec![now; count * 2])).map_err(err)?;

@@ -1,6 +1,14 @@
-# PivAi 1.1 Turbo credits
+# PivAi Turbo credits
 
 PivAi learned to draw from pixel art that other people made and shared. Thank you.
+
+## 1.2 Turbo (16x16)
+
+Trained on pixel-art-atlas-1.4m by Angais, listed as CC0: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m
+Its sprites were made with Krea 2 Turbo (Krea's terms still apply). It learned to read from TinyStories by
+Ronen Eldan and Yuanzhi Li: https://huggingface.co/datasets/roneneldan/TinyStories
+
+Everything below is what 1.1 Turbo (64x64) learned from.
 
 ## Credit required
 
